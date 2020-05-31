@@ -59,7 +59,7 @@ public Pet findPetById(int id) throws DataAccessException {
 
 ### 4. Utilizar el repositorio adecuado NombreEntidadRepository.java.
 
-Esta clase contendrá el método que obtendrá los objetos para realizar el listado. Para consultar como crear un repositorio correctamente accede a [creación de repositorio](https://github.com/jorandmol/DP2-G7/wiki/Creaci%C3%B3n-de-repositorios).
+Esta clase contendrá el método que obtendrá los objetos para realizar el listado. Para consultar como crear un repositorio correctamente accede a [creación de repositorio](https://github.com/jorandmol/petclinic/wiki/Creaci%C3%B3n-de-repositorios).
 
 ### 5. Crear la vista del listado nombreEntidadPluralList.jsp.
 

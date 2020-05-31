@@ -1,4 +1,4 @@
-El subsistema de clientes está dirigido a los usuarios de la clínica, es decir, aquellos que ostentan el rol de **[owner](https://github.com/jorandmol/DP2-G7/wiki/Rol-owner)**.
+El subsistema de clientes está dirigido a los usuarios de la clínica, es decir, aquellos que ostentan el rol de **[owner](https://github.com/jorandmol/petclinic/wiki/Rol-owner)**.
 
 El subsistema permite la solicitud de un registro para las mascotas del cliente, lo que requiere una validación por parte del administrador. También puede dar a sus mascotas de baja y editar los datos de estas. 
 
