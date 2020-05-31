@@ -23,7 +23,7 @@ Esta clase contendrá el método que eliminará el objeto. Antes de permitir que
 
 2. Los atributos/datos pasan la validación. Al igual que en cualquier otro método CRUD, las validaciones a nivel de entidad(atributos) se realizan en el controlador, y las validaciones a nivel de datos (llamada al servicio) se realizan en el servicio.
 
-Tras lo anterior, si se cumplen correctamente las validaciones, desde el servicio se llamaría al repositorio el cual realizaría la acción de borrado. [Creación de repositorio](https://github.com/jorandmol/petclinic/wiki/Creaci%C3%B3n-de-repositorios)
+Tras lo anterior, si se cumplen correctamente las validaciones, desde el servicio se llamaría al repositorio el cual realizaría la acción de borrado. [Creación de repositorio](https://github.com/dp2-g3-7/petclinic/wiki/Creaci%C3%B3n-de-repositorios)
 
 **Ejemplo de método eliminar cita para el caso de eliminar Appointment**
 

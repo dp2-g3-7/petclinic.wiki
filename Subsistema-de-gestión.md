@@ -1,4 +1,4 @@
-El subsistema de gestión permite a los auxiliares de clínica, con rol **[admin](https://github.com/jorandmol/petclinic/wiki/Rol-admin)**, realizar una serie de acciones de gestión de clínica, tales como:
+El subsistema de gestión permite a los auxiliares de clínica, con rol **[admin](https://github.com/dp2-g3-7/petclinic/wiki/Rol-admin)**, realizar una serie de acciones de gestión de clínica, tales como:
 
 - Registrar y editar las medicinas que dispone la clínica para aplicar a los tratamientos médicos.
 - Dar de alta en el sistema nuevos tipos de mascotas, para que los clientes puedan solicitar registros de las mismas.
