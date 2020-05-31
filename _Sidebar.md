@@ -14,3 +14,8 @@
 - [Show Feature](https://github.com/dp2-g3-7/petclinic/wiki/Show-Feature)
 - [Edit Feature](https://github.com/dp2-g3-7/petclinic/wiki/Edit-Feature)
 - [Delete Feature](https://github.com/dp2-g3-7/petclinic/wiki/Delete-Feature)
+
+#### A+
+- [Pruebas de mutación](https://github.com/dp2-g3-7/petclinic/wiki/Pruebas-de-mutaci%C3%B3n)
+- [Integración con Cucumber]()
+- [Feeders en Gatling]()
