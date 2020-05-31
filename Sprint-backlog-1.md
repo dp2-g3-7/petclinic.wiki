@@ -1,0 +1,6 @@
+- Documento de descripción del proyecto.
+  - Descripción de la aplicación web que se implementará.
+  - Entidades involucradas en la aplicación web.
+  - Historias de usuario.
+    - Escenarios positivos y negativos por cada historia de usuario.
+- Planificación de historias por sprints.
