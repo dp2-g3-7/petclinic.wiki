@@ -81,3 +81,10 @@ Con esto, nos aseguramos que, de ejecutarse con éxito las pruebas de rendimient
 
 ## Nuevos resultados tras ejecutar
 
+Tal como se dijo al principio, el valor de las pruebas de rendimiento para detectar posibles puntos de mejora y de optimización, pasa por contar con una ejecución y una carga de trabajo lo más cercana a la realidad. Solo así sabremos si estamos poniendo a prueba o no a la implementación.
+
+Tras realizar de nuevo las pruebas de rendimiento con las citadas modificaciones, detectamos que el rendimiento máximo aceptable indicado en un principio era mucho más ambicioso de lo que se estaba observando con el uso de feeders. Por lo general, el rendimiento era bueno, pero se detectaban cuellos de botella en las peticiones GET que listaban todas las medicinas o todos los veterinarios.
+
+Si bien es verdad que pensamos la aplicación para ser utilizada en pequeñas clínicas veterinarias de manera independiente, es decir, mediante una instalación independiente y sin compartir datos, es obvio que no sería un caso real tener que listar a 3000 o 4000 veterinarios. Sin embargo este cuello de botella nos da una importante pista de dónde optimizar, por ejemplo, mediante paginación.
+
+A pesar de ello, de que se podría obtener una importante mejora aquí, en el momento en el que decidimos realizar dichas pruebas ya habíamos concluido con la labor de profiling para otras historias de usuario, por lo que se escapaba de nuestras posibilidades invertir más tiempo en estas nuevas optimizaciones.
