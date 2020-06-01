@@ -14,3 +14,10 @@ De este modo, tras el proceso de performance y profiling, decidimos utilizar est
 
 ## Preparando las pruebas con feeders
 
+Para la realización de las pruebas de rendimiento con feeders se procedió del siguiente modo:
+
+1. Documentación sobre el uso de la herramienta y sus funcionalidades para implementar las pruebas con feeders:
+   1. [Feeders](https://gatling.io/docs/current/session/feeder)
+   2. [Checks](https://gatling.io/docs/current/http/http_check)
+2. Generar ficheros csv de datos con [Mockaroo](https://www.mockaroo.com/).
+3. Modificación de los scripts RegistrarMedicamento y RegistrarVeterinario.
