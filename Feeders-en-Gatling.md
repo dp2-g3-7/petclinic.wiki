@@ -40,7 +40,7 @@ DOUBLE PERFECTION LUMIERE,ZWN-135087657,2025/12/27,consequat varius integer ac l
 Hand Kleen Premium,CIO-044328535,2021/10/14,eros suspendisse accumsan tortor quis turpis sed ante vivamus tortor duis
 ```
 
-Por último, hay que hacer un par de modificaciones sencillas en los scripts que previamente se usaron para realizar las primeras pruebas de rendimiento. El objetivo es que se cumpla compruebe que el estado de la respuesta es el esperado, lo que nos garantiza que el escenario se completó con el resultado satisfactorio. Además, hay que hacer un cambio en el setup del escenario, indicando que que no debe haber fallo alguno en cualquier de las peticiones que se lanzan.
+Por último, hay que hacer un par de modificaciones sencillas en los scripts que previamente se usaron para realizar las primeras pruebas de rendimiento. El objetivo es que se cumpla compruebe que el estado de la respuesta es el esperado, lo que nos garantiza que el escenario se completó con el resultado satisfactorio.
 
 ```
 object AddMedicines {
@@ -53,7 +53,7 @@ object AddMedicines {
   .exec(http("AddMedicines")
     .post("/medicines/new")
     .headers(headers_3)
-    .formParam("name", "${name}")
+    .formParam("name", "${name}")    // Aquí se indican los nombres de las columnas que correspondan del fichero csv.
     .formParam("code", "${code}")
     .formParam("expirationDate", "${expiration_date}")
     .formParam("description", "${description}")
@@ -61,3 +61,23 @@ object AddMedicines {
     .check(currentLocationRegex("http://www.dp2.com/medicines")))    // Si la petición se resuelve como se espera, se comprueba que se retorna a dicha vista.
 }
 ```
+
+Además, hay que hacer un cambio en el setup del escenario, indicando que que no debe haber fallo alguno en cualquiera de las peticiones que se lanzan.
+
+```
+setUp(
+  addMedicineScn.inject(rampUsers(1800) during (120 seconds)),
+  dontAddMedicineScn.inject(rampUsers(2000) during (100 seconds)))
+    .protocols(httpProtocol)
+    .assertions(
+      global.responseTime.max.lt(5000),
+      global.responseTime.mean.lt(1000),
+      global.successfulRequests.percent.gt(95),
+      forAll.failedRequests.percent.lte(0)    // Se indica que el porcentaje de fallos en las peticiones debe ser cero.
+)
+```
+
+Con esto, nos aseguramos que, de ejecutarse con éxito las pruebas de rendimiento, se estarían cumpliendo con las reglas de negocio de los escenarios de prueba especificados.
+
+## Nuevos resultados tras ejecutar
+
