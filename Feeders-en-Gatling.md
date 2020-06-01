@@ -19,5 +19,45 @@ Para la realización de las pruebas de rendimiento con feeders se procedió del 
 1. Documentación sobre el uso de la herramienta y sus funcionalidades para implementar las pruebas con feeders:
    1. [Feeders](https://gatling.io/docs/current/session/feeder)
    2. [Checks](https://gatling.io/docs/current/http/http_check)
-2. Generar ficheros csv de datos con [Mockaroo](https://www.mockaroo.com/).
-3. Modificación de los scripts RegistrarMedicamento y RegistrarVeterinario.
+2. Generar ficheros csv de datos con [Mockaroo](https://www.mockaroo.com/). Estos ficheros se localizan en ``src/performance/feeders``
+3. Modificación de los scripts RegistrarMedicamentos y RegistrarVeterinario.
+
+A continuación, se indican los cambios que se realizaron en los scripts, tomando como ejemplo la historia de usuario RegistrarMedicamentos.
+
+En primer lugar, hay que inicializar una variable que contenga los datos, que haga de feeder (alimentador). Para ello, hacemos uso de la función ``csv`` y pasamos como parámetro la ruta al archivo csv que hemos generado con Mockaroo.
+
+```
+val feeder = csv("medicines.csv")
+```
+
+Este fichero csv contiene las diferentes entradas que se utilizarán como entradas a la hora de registrar un medicamento en el sistema, del mismo modo que si se tratara de un test unitario parametrizado. Aquí se muestran las primeras líneas de dicho fichero ``medicines.csv``.
+
+```
+name,code,expiration_date,description
+TUMS,KCP-393156341,2023/02/16,et magnis dis parturient montes nascetur ridiculus mus etiam vel augue vestibulum rutrum rutrum neque aenean
+COMETRIQ,LKM-455728038,2024/12/21,et ultrices posuere cubilia curae donec pharetra magna vestibulum aliquet ultrices erat tortor sollicitudin mi sit amet lobortis sapien sapien
+DOUBLE PERFECTION LUMIERE,ZWN-135087657,2025/12/27,consequat varius integer ac leo pellentesque ultrices mattis odio donec vitae nisi nam ultrices libero
+Hand Kleen Premium,CIO-044328535,2021/10/14,eros suspendisse accumsan tortor quis turpis sed ante vivamus tortor duis
+```
+
+Por último, hay que hacer un par de modificaciones sencillas en los scripts que previamente se usaron para realizar las primeras pruebas de rendimiento. El objetivo es que se cumpla compruebe que el estado de la respuesta es el esperado, lo que nos garantiza que el escenario se completó con el resultado satisfactorio. Además, hay que hacer un cambio en el setup del escenario, indicando que que no debe haber fallo alguno en cualquier de las peticiones que se lanzan.
+
+```
+object AddMedicines {
+  val addMedicines = exec(http("MedicineForm")
+    .get("/medicines/new")
+    .headers(headers_0)
+    .check(css("input[name=_csrf]", "value").saveAs("stoken")))
+  .pause(15)
+  .feed(feeder)    // Justo aquí se insertan datos, alimentando a la petición POST (tenemos una entrada nueva en BBDD).
+  .exec(http("AddMedicines")
+    .post("/medicines/new")
+    .headers(headers_3)
+    .formParam("name", "${name}")
+    .formParam("code", "${code}")
+    .formParam("expirationDate", "${expiration_date}")
+    .formParam("description", "${description}")
+    .formParam("_csrf", "${stoken}")
+    .check(currentLocationRegex("http://www.dp2.com/medicines")))    // Si la petición se resuelve como se espera, se comprueba que se retorna a dicha vista.
+}
+```
