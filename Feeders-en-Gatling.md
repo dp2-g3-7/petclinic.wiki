@@ -83,8 +83,20 @@ Con esto, nos aseguramos que, de ejecutarse con éxito las pruebas de rendimient
 
 Tal como se dijo al principio, el valor de las pruebas de rendimiento para detectar posibles puntos de mejora y de optimización, pasa por contar con una ejecución y una carga de trabajo lo más cercana a la realidad. Solo así sabremos si estamos poniendo a prueba o no a la implementación.
 
+Estos fueron los resultados para la historia de usuario que nos detiene, en un primer momento, antes de utilizar feeders:
+
+![ol_RegistrarMedicamentos](https://user-images.githubusercontent.com/18377908/83426389-57b32d80-a42f-11ea-8d36-7943295f0235.jpg)
+
+Con una considerable carga de trabajo, con 4200 usuarios concurrentes para cada escenario de uso y un tiempo de respuesta realmente rápido. Pero, ¿realmente se estaban realizando de manera exitosa los escenarios? La respuesta es evidente. No se cumplía con la regla de negocio que dice que un medicamento no puede tener el mismo código ("code"). Solo se registraba de forma exitosa la primera petición POST que se realizaba.
+
+Entonces, llegados a este punto, ¿podemos confiar en los resultados del test de rendimiento?
+
 Tras realizar de nuevo las pruebas de rendimiento con las citadas modificaciones, detectamos que el rendimiento máximo aceptable indicado en un principio era mucho más ambicioso de lo que se estaba observando con el uso de feeders. Por lo general, el rendimiento era bueno, pero se detectaban cuellos de botella en las peticiones GET que listaban todas las medicinas o todos los veterinarios.
 
-Si bien es verdad que pensamos la aplicación para ser utilizada en pequeñas clínicas veterinarias de manera independiente, es decir, mediante una instalación independiente y sin compartir datos, es obvio que no sería un caso real tener que listar a 3000 o 4000 veterinarios. Sin embargo este cuello de botella nos da una importante pista de dónde optimizar, por ejemplo, mediante paginación.
+![1](https://user-images.githubusercontent.com/18377908/83426865-1bcc9800-a430-11ea-9993-7fcc523364a3.jpg)
+
+Si bien es verdad que pensamos la aplicación para ser utilizada en pequeñas clínicas veterinarias de manera independiente, es decir, mediante una instalación independiente y sin compartir datos, es obvio que no sería un caso real tener que listar a 3000 o 4000 veterinarios. Sin embargo este cuello de botella nos da una importante pista de dónde optimizar, por ejemplo, mediante la aplicación de la técnica de paginación.
+
+De no haber realizado este tipo de pruebas avanzadas, podríamos haber concluido que la implementación era perfectamente correcta para una carga de trabajo muy superior a la pensada. Sin embargo, se observa que esta implementación no escala bien y debería optimizarse, ya que se tuvo que reducir la carga de trabajo en un 50% respecto a los resultados iniciales.
 
 A pesar de ello, de que se podría obtener una importante mejora aquí, en el momento en el que decidimos realizar dichas pruebas ya habíamos concluido con la labor de profiling para otras historias de usuario, por lo que se escapaba de nuestras posibilidades invertir más tiempo en estas nuevas optimizaciones.
