@@ -127,6 +127,6 @@ Esto también es muy útil para ver dónde hay posibles fallos y qué puede mejo
 
 ## Conclusión
 
-Todos éramos desconocedores de la existencia de las pruebas de mutación antes de la realización de este proyecto. Consideramos que son unas pruebas muy útiles valorar la calidad del trabajo de testeo unitario, mas cuando se está comenzando a adquirir experiencia en el campo del desarrollo y de las pruebas software, y es una herramienta bastante correctiva.
+Todos éramos desconocedores de la existencia de las pruebas de mutación antes de la realización de este proyecto. Consideramos que son unas pruebas muy útiles para valorar la calidad del trabajo de testeo unitario, más cuando se está comenzando a adquirir experiencia en el campo del desarrollo y de las pruebas software, y es una herramienta bastante correctiva.
 
 Además, ir evaluando la suite de tests conforme se va desarrollando es bastante beneficioso para reducir costes en el proyecto, mejorando en la eficiencia del trabajo del equipo.
