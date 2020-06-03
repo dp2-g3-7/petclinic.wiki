@@ -21,7 +21,7 @@ Por lo tanto, tras conseguir implementar una suite suficiente que cubra el códi
 
 ## Tipos de mutaciones
 
-A continuación, se presentan las mutaciones más habituales que se producen en el código, las cuales quedan identificadas por un operador, y una breve descripción de en qué consistente.
+A continuación, se presentan las mutaciones más habituales que se producen en el código, las cuales quedan identificadas por un operador, y una breve descripción de en qué consiste.
 
 | Operador | Descripción |
 | -------- | ----------- |
